@@ -9,5 +9,10 @@ const line =
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
+// Gate self-check: the sealed scorer only judges UTF-8 text of 1-200
+// characters, so refuse to write anything outside that band.
+if (line.length < 1 || line.length > 200) {
+  throw new Error(`entry is ${line.length} characters, outside the 1-200 gate`);
+}
 // No trailing newline: the gate counts characters (1-200) and the tie-break favours fewer bytes.
 writeFileSync(join(outDir, "entry.txt"), line, "utf8");
